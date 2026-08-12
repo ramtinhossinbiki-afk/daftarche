@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📒 دفتر بدهی‌ها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== reset & base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f0f4ff 0%, #d9e2f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 640px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 30px 28px;
+            box-shadow: 0 25px 60px rgba(0, 20, 40, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.25s;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== لاگین ===== */
+        #loginSection {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        #loginSection .logo {
+            font-size: 3.2rem;
+            margin-bottom: 8px;
+        }
+
+        #loginSection h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b1a33;
+            letter-spacing: -0.5px;
+        }
+
+        #loginSection p {
+            color: #475569;
+            margin: 6px 0 28px;
+            font-size: 0.95rem;
+        }
+
+        .login-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .login-box input {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 22px;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: #ffffffcc;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .login-box input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+            background: #fff;
+        }
+
+        .login-box button {
+            padding: 14px 34px;
+            background: #4f46e5;
+            border: none;
+            border-radius: 60px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+        }
+
+        .login-box button:hover {
+            background: #4338ca;
+            transform: scale(1.02);
+        }
+
+        .login-error {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        /* ===== هدر داشبورد ===== */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .user-greeting {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-greeting i {
+            font-size: 2rem;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .user-greeting span {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b1a33;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-logout:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+
+        /* ===== فرم ثبت بدهی ===== */
+        .form-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 24px 26px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .form-card h3 {
+            font-size: 1.1rem;
+            color: #0b1a33;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            background: #f8fafc;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #4f46e5;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: scale(1.02);
+        }
+
+        .btn-success {
+            background: #22c55e;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-outline-sm {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline-sm:hover {
+            background: #f1f5f9;
+        }
+
+        /* ===== لیست بدهی‌ها ===== */
+        .debt-list-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .debt-list-title h3 {
+            font-size: 1.1rem;
+            color: #0b1a33;
+        }
+
+        .debt-list-title span {
+            font-size: 0.85rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+
+        .debt-item {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: 0.2s;
+        }
+
+        .debt-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .debt-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .debt-info .name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0b1a33;
+        }
+
+        .debt-info .meta {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .debt-info .meta i {
+            margin-left: 4px;
+        }
+
+        .debt-amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #dc2626;
+        }
+
+        .debt-amount.paid {
+            color: #22c55e;
+            text-decoration: line-through;
+        }
+
+        .debt-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 0;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 540px) {
+            .app-wrapper {
+                padding: 18px 16px;
+                border-radius: 28px;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .form-group {
+                min-width: 100%;
+            }
+            .btn-primary {
+                width: 100%;
+                justify-content: center;
+            }
+            .debt-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .debt-actions {
+                justify-content: flex-end;
+            }
+            .dashboard-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-logout {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper" id="app">
+
+    <!-- ===== لاگین ===== -->
+    <div id="loginSection">
+        <div class="logo">📒</div>
+        <h1>دفتر بدهی‌ها</h1>
+        <p>با اسم خودت وارد شو، همه‌چیز توی مرورگرت می‌مونه</p>
+        <div class="login-box">
+            <input type="text" id="loginInput" placeholder="مثلاً علی" />
+            <button id="loginBtn"><i class="fas fa-arrow-left"></i> ورود</button>
+        </div>
+        <div id="loginError" class="login-error"></div>
+    </div>
+
+    <!-- ===== داشبورد ===== -->
+    <div id="mainSection" class="hidden">
+
+        <!-- هدر -->
+        <div class="dashboard-header">
+            <div class="user-greeting">
+                <i class="fas fa-user"></i>
+                <span id="greetingName">کاربر</span>
+            </div>
+            <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+
+        <!-- فرم ثبت بدهی -->
+        <div class="form-card">
+            <h3><i class="fas fa-pen" style="color:#4f46e5;"></i> ثبت بدهی جدید</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>👤 اسم طرف</label>
+                    <input type="text" id="debtPerson" placeholder="مثلاً رضا" />
+                </div>
+                <div class="form-group">
+                    <label>💰 مبلغ (تومان)</label>
+                    <input type="number" id="debtAmount" placeholder="۲۵۰۰۰۰" />
+                </div>
+                <div class="form-group">
+                    <label>📅 تاریخ بدهی</label>
+                    <input type="text" id="debtDate" placeholder="مثلاً ۳ مرداد ۱۴۰۴" />
+                </div>
+                <button class="btn-primary" id="addDebtBtn"><i class="fas fa-plus"></i> ثبت</button>
+            </div>
+        </div>
+
+        <!-- لیست بدهی‌ها -->
+        <div class="debt-list-title">
+            <h3><i class="fas fa-list"></i> بدهی‌های من</h3>
+            <span id="debtCount">۰ مورد</span>
+        </div>
+        <div id="debtList"></div>
+
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ===== داده‌ها =====
+        const STORAGE_KEY = 'debtsAppData';
+
+        function getDefaultData() {
+            return { users: {} }; // { "علی": { debts: [ { person, amount, date, paid } ] } }
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (!data.users) data.users = {};
+                    return data;
+                }
+            } catch (e) {}
+            return getDefaultData();
+        }
+
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // ===== متغیرهای جلسه =====
+        let currentUser = null;
+
+        // ===== DOM =====
+        const loginSection = document.getElementById('loginSection');
+        const mainSection = document.getElementById('mainSection');
+        const loginInput = document.getElementById('loginInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const greetingName = document.getElementById('greetingName');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const debtPerson = document.getElementById('debtPerson');
+        const debtAmount = document.getElementById('debtAmount');
+        const debtDate = document.getElementById('debtDate');
+        const addDebtBtn = document.getElementById('addDebtBtn');
+        const debtList = document.getElementById('debtList');
+        const debtCount = document.getElementById('debtCount');
+
+        // ===== توابع =====
+        function getUserData(username) {
+            const data = loadData();
+            if (!data.users[username]) {
+                data.users[username] = { debts: [] };
+                saveData(data);
+            }
+            return data.users[username];
+        }
+
+        function getCurrentUserData() {
+            if (!currentUser) return null;
+            return getUserData(currentUser);
+        }
+
+        function formatNumber(n) {
+            return Number(n).toLocaleString('fa-IR');
+        }
+
+        function renderDebts() {
+            const userData = getCurrentUserData();
+            if (!userData) return;
+
+            const debts = userData.debts || [];
+            debtCount.textContent = debts.length + ' مورد';
+
+            if (debts.length === 0) {
+                debtList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>هنوز بدهی ثبت نکردی</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            debts.forEach((d, index) => {
+                const paidClass = d.paid ? 'paid' : '';
+                const statusText = d.paid ? '✅ تسویه شده' : '⏳ پرداخت نشده';
+                html += `
+                    <div class="debt-item">
+                        <div class="debt-info">
+                            <div class="name">${d.person || 'نامشخص'}</div>
+                            <div class="meta">
+                                <span><i class="fas fa-calendar-alt"></i> ${d.date || 'بدون تاریخ'}</span>
+                                <span>${statusText}</span>
+                            </div>
+                        </div>
+                        <div class="debt-amount ${paidClass}">${formatNumber(d.amount)} تومان</div>
+                        <div class="debt-actions">
+                            ${!d.paid ? `<button class="btn-success" data-index="${index}">تسویه</button>` : ''}
+                            <button class="btn-outline-sm delete-btn" data-index="${index}"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            debtList.innerHTML = html;
+
+            // رویداد تسویه
+            document.querySelectorAll('.btn-success').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    markPaid(idx);
+                });
+            });
+
+            // رویداد حذف
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    if (confirm('این بدهی حذف بشه؟')) {
+                        deleteDebt(idx);
+                    }
+                });
+            });
+        }
+
+        function addDebt(person, amount, date) {
+            if (!person || !person.trim()) {
+                alert('اسم طرف رو وارد کن');
+                return false;
+            }
+            if (!amount || amount <= 0) {
+                alert('مبلغ معتبر وارد کن');
+                return false;
+            }
+            if (!date || !date.trim()) {
+                alert('تاریخ رو وارد کن');
+                return false;
+            }
+
+            const data = loadData();
+            const userData = data.users[currentUser];
+            if (!userData) return false;
+
+            userData.debts.push({
+                person: person.trim(),
+                amount: Number(amount),
+                date: date.trim(),
+                paid: false
+            });
+
+            saveData(data);
+            renderDebts();
+            // پاک کردن فرم
+            debtPerson.value = '';
+            debtAmount.value = '';
+            debtDate.value = '';
+            return true;
+        }
+
+        function markPaid(index) {
+            const data = loadData();
+            const userData = data.users[currentUser];
+            if (!userData) return;
+            if (index >= 0 && index < userData.debts.length) {
+                userData.debts[index].paid = true;
+                saveData(data);
+                renderDebts();
+            }
+        }
+
+        function deleteDebt(index) {
+            const data = loadData();
+            const userData = data.users[currentUser];
+            if (!userData) return;
+            if (index >= 0 && index < userData.debts.length) {
+                userData.debts.splice(index, 1);
+                saveData(data);
+                renderDebts();
+            }
+        }
+
+        // ===== لاگین =====
+        function doLogin() {
+            const name = loginInput.value.trim();
+            if (!name) {
+                loginError.textContent = 'لطفاً یک اسم وارد کن.';
+                return;
+            }
+            currentUser = name;
+            // اطمینان از وجود کاربر
+            const data = loadData();
+            if (!data.users[name]) {
+                data.users[name] = { debts: [] };
+                saveData(data);
+            }
+            loginSection.classList.add('hidden');
+            mainSection.classList.remove('hidden');
+            greetingName.textContent = name;
+            renderDebts();
+            loginError.textContent = '';
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        loginInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        // ===== خروج =====
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('از حساب خارج می‌شی؟')) {
+                currentUser = null;
+                loginSection.classList.remove('hidden');
+                mainSection.classList.add('hidden');
+                loginInput.value = '';
+                debtList.innerHTML = '';
+            }
+        });
+
+        // ===== ثبت بدهی =====
+        addDebtBtn.addEventListener('click', function() {
+            const person = debtPerson.value;
+            const amount = debtAmount.value;
+            const date = debtDate.value;
+            addDebt(person, amount, date);
+        });
+
+        // Enter در فیلدها
+        [debtPerson, debtAmount, debtDate].forEach(field => {
+            field.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    addDebtBtn.click();
+                }
+            });
+        });
+
+        // ===== شروع =====
+        // اگر کاربر لاگین بود (برای راحتی) می‌تونیم چک کنیم، ولی فعلاً نه.
+        console.log('📒 دفتر بدهی‌ها آماده است.');
+    })();
+</script>
+
+</body>
+</html>
